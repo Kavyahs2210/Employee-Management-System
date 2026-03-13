@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCorp - Advanced Employee Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            z-index: -1;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Login Page */
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 45px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-section h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .logo-section p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .input-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .input-wrapper label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: white;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .login-hint {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            padding: 30px 0;
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-brand {
+            padding: 0 30px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand h2 {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-menu {
+            padding: 30px 0;
+        }
+
+        .menu-item {
+            padding: 14px 30px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.2) 0%, transparent 100%);
+            color: white;
+            border-left: 4px solid #667eea;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+        }
+
+        /* Main Content */
+        .main-wrapper {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .notification-icon {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .notification-icon:hover {
+            background: #e2e8f0;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ef4444;
+            border-radius: 50%;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .user-info span {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .btn-logout {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .content-area {
+            padding: 40px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+            border-radius: 0 0 0 100%;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .stat-icon.orange {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .stat-icon.red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .stat-box h3 {
+            font-size: 15px;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            color: #10b981;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .stat-change.negative {
+            color: #ef4444;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 28px 32px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .btn-add {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .search-filter-bar {
+            padding: 24px 32px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .filter-select {
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: white;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 18px 24px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 20px 24px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        tbody tr {
+            transition: all 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-badge.present {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.absent {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .dept-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .btn-edit:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-approve {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .btn-approve:hover {
+            background: #065f46;
+            color: white;
+        }
+
+        .btn-reject {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-reject:hover {
+            background: #991b1b;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalPop 0.3s ease;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 32px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .close-modal {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            color: #64748b;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-footer {
+            padding: 24px 32px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel {
+            padding: 12px 28px;
+            background: #f1f5f9;
+            color: #475569;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-save {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #64748b;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter-bar {
+                flex-direction: column;
+            }
+
+            .table-wrapper {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-wrapper">
+        <div class="login-container">
+            <div class="logo-section">
+                <div class="logo-icon">TC</div>
+                <h1>TechCorp</h1>
+                <p>Advanced Employee Management System</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-wrapper">
+                    <label>Username</label>
+                    <input type="text" id="loginUser" placeholder="Enter your username" required>
+                </div>
+                <div class="input-wrapper">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+                <p class="login-hint">Demo: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <h2>TechCorp</h2>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="switchPage('dashboard')">
+                    <span class="menu-icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" onclick="switchPage('employees')">
+                    <span class="menu-icon">👥</span>
+                    <span>Employees</span>
+                </div>
+                <div class="menu-item" onclick="switchPage('attendance')">
+                    <span class="menu-icon">📅</span>
+                    <span>Attendance</span>
+                </div>
+                <div class="menu-item" onclick="switchPage('leave')">
+                    <span class="menu-icon">✈️</span>
+                    <span>Leave Requests</span>
+                </div>
+                <div class="menu-item" onclick="switchPage('projects')">
+                    <span class="menu-icon">📁</span>
+                    <span>Projects</span>
+                </div>
+                <div class="menu-item" onclick="switchPage('departments')">
+                    <span class="menu-icon">🏢</span>
+                    <span>Departments</span>
+                </div>
+                <div class="menu-item" onclick="switchPage('reports')">
+                    <span class="menu-icon">📈</span>
+                    <span>Reports</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-icon">
+                        <span>🔔</span>
+                        <span class="notification-badge" id="notifCount">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">A</div>
+                        <div class="user-info">
+                            <span id="currentUser">Admin</span>
+                        </div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <div id="dashboardSection" class="page-section active">
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>Total Employees</h3>
+                                    <div class="stat-value" id="totalEmp">0</div>
+                                    <div class="stat-change">↑ 12% from last month</div>
+                                </div>
+                                <div class="stat-icon blue">👥</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>Present Today</h3>
+                                    <div class="stat-value" id="presentToday">0</div>
+                                    <div class="stat-change">↑ 8% attendance</div>
+                                </div>
+                                <div class="stat-icon green">✓</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>Pending Leaves</h3>
+                                    <div class="stat-value" id="pendingLeaves">0</div>
+                                    <div class="stat-change negative">↓ 3 new requests</div>
+                                </div>
+                                <div class="stat-icon orange">⏳</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>Active Projects</h3>
+                                    <div class="stat-value" id="activeProjects">0</div>
+                                    <div class="stat-change">↑ 5 ongoing</div>
+                                </div>
+                                <div class="stat-icon red">📁</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employees Section -->
+                <div id="employeesSection" class="page-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Employee Management</h2>
+                            <button class="btn-add" onclick="openEmployeeModal()">
+                                <span>+</span> Add Employee
+                            </button>
+                        </div>
+                        <div class="search-filter-bar">
+                            <div class="search-box">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="empSearch" placeholder="Search employees..." onkeyup="filterEmployees()">
+                            </div>
+                            <select id="empDeptFilter" class="filter-select" onchange="filterEmployees()">
+                                <option value="">All Departments</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Position</th>
+                                        <th>Department</th>
+                                        <th>Salary</th>
+                                        <th>Join Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employeeTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Section -->
+                <div id="attendanceSection" class="page-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Attendance Management</h2>
+                            <button class="btn-add" onclick="openAttendanceModal()">
+                                <span>+</span> Mark Attendance
+                            </button>
+                        </div>
+                        <div class="search-filter-bar">
+                            <input type="date" id="attendanceDate" class="filter-select" onchange="filterAttendance()">
+                            <select id="attendanceStatus" class="filter-select" onchange="filterAttendance()">
+                                <option value="">All Status</option>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Date</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Status</th>
+                                        <th>Hours</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leave Requests Section -->
+                <div id="leaveSection" class="page-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Leave Requests</h2>
+                            <button class="btn-add" onclick="openLeaveModal()">
+                                <span>+</span> Request Leave
+                            </button>
+                        </div>
+                        <div class="search-filter-bar">
+                            <select id="leaveStatusFilter" class="filter-select" onchange="filterLeaves()">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Leave Type</th>
+                                        <th>From Date</th>
+                                        <th>To Date</th>
+                                        <th>Days</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaveTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div id="projectsSection" class="page-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Project Management</h2>
+                            <button class="btn-add" onclick="openProjectModal()">
+                                <span>+</span> Add Project
+                            </button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Project Name</th>
+                                        <th>Team Lead</th>
+                                        <th>Team Size</th>
+                                        <th>Start Date</th>
+                                        <th>Deadline</th>
+                                        <th>Progress</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Departments Section -->
+                <div id="departmentsSection" class="page-section">
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>IT Department</h3>
+                                    <div class="stat-value" id="deptIT">0</div>
+                                </div>
+                                <div class="stat-icon blue">💻</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>HR Department</h3>
+                                    <div class="stat-value" id="deptHR">0</div>
+                                </div>
+                                <div class="stat-icon green">👔</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>Finance</h3>
+                                    <div class="stat-value" id="deptFinance">0</div>
+                                </div>
+                                <div class="stat-icon orange">💰</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div>
+                                    <h3>Marketing</h3>
+                                    <div class="stat-value" id="deptMarketing">0</div>
+                                </div>
+                                <div class="stat-icon red">📢</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reportsSection" class="page-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Salary Distribution by Department</h2>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Department</th>
+                                        <th>Employees</th>
+                                        <th>Total Salary</th>
+                                        <th>Average Salary</th>
+                                        <th>Attendance Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th>
+
+    <!-- Employee Modal -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title" id="empModalTitle">Add Employee</h2>
+                <button class="close-modal" onclick="closeEmployeeModal()">&times;</button>
+            </div>
+            <form id="employeeForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="empName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="empEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position *</label>
+                        <input type="text" id="empPosition" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department *</label>
+                        <select id="empDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Salary *</label>
+                        <input type="number" id="empSalary" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Join Date *</label>
+                        <input type="date" id="empJoinDate" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeEmployeeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title">Mark Attendance</h2>
+                <button class="close-modal" onclick="closeAttendanceModal()">&times;</button>
+            </div>
+            <form id="attendanceForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Employee *</label>
+                        <select id="attEmployee" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="attDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check In Time *</label>
+                        <input type="time" id="attCheckIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check Out Time *</label>
+                        <input type="time" id="attCheckOut" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="attStatus" required>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeAttendanceModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Attendance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leave Modal -->
+    <div id="leaveModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title">Request Leave</h2>
+                <button class="close-modal" onclick="closeLeaveModal()">&times;</button>
+            </div>
+            <form id="leaveForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Employee *</label>
+                        <select id="leaveEmployee" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Leave Type *</label>
+                        <select id="leaveType" required>
+                            <option value="">Select Type</option>
+                            <option value="Sick Leave">Sick Leave</option>
+                            <option value="Casual Leave">Casual Leave</option>
+                            <option value="Annual Leave">Annual Leave</option>
+                            <option value="Emergency Leave">Emergency Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>From Date *</label>
+                        <input type="date" id="leaveFrom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>To Date *</label>
+                        <input type="date" id="leaveTo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason *</label>
+                        <textarea id="leaveReason" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeLeaveModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title" id="projModalTitle">Add Project</h2>
+                <button class="close-modal" onclick="closeProjectModal()">&times;</button>
+            </div>
+            <form id="projectForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Project Name *</label>
+                        <input type="text" id="projName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Team Lead *</label>
+                        <select id="projLead" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Team Size *</label>
+                        <input type="number" id="projTeamSize" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Start Date *</label>
+                        <input type="date" id="projStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline *</label>
+                        <input type="date" id="projDeadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Progress (%) *</label>
+                        <input type="number" id="projProgress" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="projStatus" required>
+                            <option value="Planning">Planning</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="On Hold">On Hold</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeProjectModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let employees = [];
+        let attendance = [];
+        let leaves = [];
+        let projects = [];
+        let nextEmpId = 1;
+        let nextAttId = 1;
+        let nextLeaveId = 1;
+        let nextProjId = 1;
+        let editingEmpId = null;
+        let editingProjId = null;
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            loadAllData();
+            checkAuth();
+            setupForms();
+        });
+
+        function loadAllData() {
+            // Load Employees
+            const storedEmp = localStorage.getItem('techcorp_adv_employees');
+            if (storedEmp) {
+                employees = JSON.parse(storedEmp);
+                nextEmpId = Math.max(...employees.map(e => e.id), 0) + 1;
+            } else {
+                employees = [
+                    { id: 1, name: 'John Doe', email: 'john@techcorp.com', position: 'Senior Developer', department: 'IT', salary: 950000, joinDate: '2023-01-15' },
+                    { id: 2, name: 'Jane Smith', email: 'jane@techcorp.com', position: 'HR Manager', department: 'HR', salary: 850000, joinDate: '2023-02-20' },
+                    { id: 3, name: 'Mike Johnson', email: 'mike@techcorp.com', position: 'Financial Analyst', department: 'Finance', salary: 780000, joinDate: '2023-03-10' },
+                    { id: 4, name: 'Sarah Williams', email: 'sarah@techcorp.com', position: 'Marketing Lead', department: 'Marketing', salary: 820000, joinDate: '2023-04-05' },
+                    { id: 5, name: 'David Brown', email: 'david@techcorp.com', position: 'DevOps Engineer', department: 'IT', salary: 920000, joinDate: '2023-05-12' }
+                ];
+                nextEmpId = 6;
+                saveEmployees();
+            }
+
+            // Load Attendance
+            const storedAtt = localStorage.getItem('techcorp_adv_attendance');
+            if (storedAtt) {
+                attendance = JSON.parse(storedAtt);
+                nextAttId = Math.max(...attendance.map(a => a.id), 0) + 1;
+            } else {
+                const today = new Date().toISOString().split('T')[0];
+                attendance = [
+                    { id: 1, employeeId: 1, employeeName: 'John Doe', date: today, checkIn: '09:00', checkOut: '18:00', status: 'present', hours: 9 },
+                    { id: 2, employeeId: 2, employeeName: 'Jane Smith', date: today, checkIn: '08:30', checkOut: '17:30', status: 'present', hours: 9 },
+                    { id: 3, employeeId: 3, employeeName: 'Mike Johnson', date: today, checkIn: '09:15', checkOut: '18:15', status: 'present', hours: 9 }
+                ];
+                nextAttId = 4;
+                saveAttendance();
+            }
+
+            // Load Leaves
+            const storedLeaves = localStorage.getItem('techcorp_adv_leaves');
+            if (storedLeaves) {
+                leaves = JSON.parse(storedLeaves);
+                nextLeaveId = Math.max(...leaves.map(l => l.id), 0) + 1;
+            } else {
+                leaves = [
+                    { id: 1, employeeId: 4, employeeName: 'Sarah Williams', type: 'Sick Leave', fromDate: '2024-03-20', toDate: '2024-03-22', days: 3, reason: 'Flu', status: 'pending' },
+                    { id: 2, employeeId: 5, employeeName: 'David Brown', type: 'Annual Leave', fromDate: '2024-04-01', toDate: '2024-04-05', days: 5, reason: 'Vacation', status: 'approved' }
+                ];
+                nextLeaveId = 3;
+                saveLeaves();
+            }
+
+            // Load Projects
+            const storedProj = localStorage.getItem('techcorp_adv_projects');
+            if (storedProj) {
+                projects = JSON.parse(storedProj);
+                nextProjId = Math.max(...projects.map(p => p.id), 0) + 1;
+            } else {
+                projects = [
+                    { id: 1, name: 'Website Redesign', leadId: 1, leadName: 'John Doe', teamSize: 5, startDate: '2024-01-15', deadline: '2024-06-30', progress: 65, status: 'In Progress' },
+                    { id: 2, name: 'Mobile App Development', leadId: 5, leadName: 'David Brown', teamSize: 8, startDate: '2024-02-01', deadline: '2024-08-31', progress: 40, status: 'In Progress' },
+                    { id: 3, name: 'HR Portal', leadId: 2, leadName: 'Jane Smith', teamSize: 3, startDate: '2024-03-01', deadline: '2024-05-31', progress: 80, status: 'In Progress' }
+                ];
+                nextProjId = 4;
+                saveProjects();
+            }
+        }
+
+        function saveEmployees() {
+            localStorage.setItem('techcorp_adv_employees', JSON.stringify(employees));
+        }
+
+        function saveAttendance() {
+            localStorage.setItem('techcorp_adv_attendance', JSON.stringify(attendance));
+        }
+
+        function saveLeaves() {
+            localStorage.setItem('techcorp_adv_leaves', JSON.stringify(leaves));
+        }
+
+        function saveProjects() {
+            localStorage.setItem('techcorp_adv_projects', JSON.stringify(projects));
+        }
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('techcorp_adv_logged_in');
+            if (isLoggedIn === 'true') {
+                showDashboard();
+            }
+        }
+
+        function setupForms() {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('employeeForm').addEventListener('submit', handleEmployeeSubmit);
+            document.getElementById('attendanceForm').addEventListener('submit', handleAttendanceSubmit);
+            document.getElementById('leaveForm').addEventListener('submit', handleLeaveSubmit);
+            document.getElementById('projectForm').addEventListener('submit', handleProjectSubmit);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUser').value;
+            const password = document.getElementById('loginPass').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                localStorage.setItem('techcorp_adv_logged_in', 'true');
+                showDashboard();
+            } else {
+                alert('Invalid credentials! Use admin / admin123');
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').classList.add('active');
+            updateDashboard();
+            renderEmployees();
+            renderAttendance();
+            renderLeaves();
+            renderProjects();
+        }
+
+        function logout() {
+            localStorage.removeItem('techcorp_adv_logged_in');
+            document.getElementById('dashboardPage').classList.remove('active');
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+        }
+
+        function switchPage(pageName) {
+            // Update menu
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update sections
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(pageName + 'Section').classList.add('active');
+            
+            // Update title
+            const titles = {
+                dashboard: 'Dashboard',
+                employees: 'Employee Management',
+                attendance: 'Attendance Management',
+                leave: 'Leave Requests',
+                projects: 'Project Management',
+                departments: 'Departments',
+                reports: 'Reports & Analytics'
+            };
+            document.getElementById('pageTitle').textContent = titles[pageName];
+            
+            // Update data
+            if (pageName === 'dashboard') updateDashboard();
+            if (pageName === 'employees') renderEmployees();
+            if (pageName === 'attendance') renderAttendance();
+            if (pageName === 'leave') renderLeaves();
+            if (pageName === 'projects') renderProjects();
+            if (pageName === 'departments') updateDepartments();
+            if (pageName === 'reports') updateReports();
+        }
+
+        function updateDashboard() {
+            document.getElementById('totalEmp').textContent = employees.length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            const presentToday = attendance.filter(a => a.date === today && a.status === 'present').length;
+            document.getElementById('presentToday').textContent = presentToday;
+            
+            const pendingLeaves = leaves.filter(l => l.status === 'pending').length;
+            document.getElementById('pendingLeaves').textContent = pendingLeaves;
+            
+            const activeProjects = projects.filter(p => p.status === 'In Progress').length;
+            document.getElementById('activeProjects').textContent = activeProjects;
+            
+            document.getElementById('notifCount').textContent = pendingLeaves;
+        }
+
+        // Employee Functions
+        function renderEmployees() {
+            filterEmployees();
+            updateEmployeeFilter();
+        }
+
+        function filterEmployees() {
+            const search = document.getElementById('empSearch').value.toLowerCase();
+            const deptFilter = document.getElementById('empDeptFilter').value;
+            
+            const filtered = employees.filter(emp => {
+                const matchSearch = emp.name.toLowerCase().includes(search) || emp.email.toLowerCase().includes(search);
+                const matchDept = !deptFilter || emp.department === deptFilter;
+                return matchSearch && matchDept;
+            });
+
+            const tbody = document.getElementById('employeeTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><h3>No employees found</h3></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(emp => `
+                <tr>
+                    <td>${emp.id}</td>
+                    <td><strong>${emp.name}</strong></td>
+                    <td>${emp.email}</td>
+                    <td>${emp.position}</td>
+                    <td><span class="dept-badge">${emp.department}</span></td>
+                    <td>₹${emp.salary.toLocaleString('en-IN')}</td>
+                    <td>${new Date(emp.joinDate).toLocaleDateString()}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editEmployee(${emp.id})">Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteEmployee(${emp.id})">Delete</button>
+                            <button class="btn-action" style="background: #fef3c7; color: #92400e;" onclick="downloadSalarySlip(${emp.id})">📄 Slip</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateEmployeeFilter() {
+            const depts = [...new Set(employees.map(e => e.department))];
+            const filter = document.getElementById('empDeptFilter');
+            const currentValue = filter.value;
+            filter.innerHTML = '<option value="">All Departments</option>' + 
+                depts.map(d => `<option value="${d}">${d}</option>`).join('');
+            filter.value = currentValue;
+        }
+
+        function openEmployeeModal() {
+            editingEmpId = null;
+            document.getElementById('empModalTitle').textContent = 'Add Employee';
+            document.getElementById('employeeForm').reset();
+            document.getElementById('employeeModal').classList.add('active');
+        }
+
+        function closeEmployeeModal() {
+            document.getElementById('employeeModal').classList.remove('active');
+            document.getElementById('employeeForm').reset();
+            editingEmpId = null;
+        }
+
+        function handleEmployeeSubmit(e) {
+            e.preventDefault();
+            
+            const employee = {
+                name: document.getElementById('empName').value,
+                email: document.getElementById('empEmail').value,
+                position: document.getElementById('empPosition').value,
+                department: document.getElementById('empDepartment').value,
+                salary: parseFloat(document.getElementById('empSalary').value),
+                joinDate: document.getElementById('empJoinDate').value
+            };
+
+            if (editingEmpId) {
+                const index = employees.findIndex(e => e.id === editingEmpId);
+                employees[index] = { ...employees[index], ...employee };
+            } else {
+                employee.id = nextEmpId++;
+                employees.push(employee);
+            }
+            
+            saveEmployees();
+            closeEmployeeModal();
+            renderEmployees();
+            updateDashboard();
+        }
+
+        function editEmployee(id) {
+            const emp = employees.find(e => e.id === id);
+            if (!emp) return;
+            
+            editingEmpId = id;
+            document.getElementById('empModalTitle').textContent = 'Edit Employee';
+            document.getElementById('empName').value = emp.name;
+            document.getElementById('empEmail').value = emp.email;
+            document.getElementById('empPosition').value = emp.position;
+            document.getElementById('empDepartment').value = emp.department;
+            document.getElementById('empSalary').value = emp.salary;
+            document.getElementById('empJoinDate').value = emp.joinDate;
+            
+            document.getElementById('employeeModal').classList.add('active');
+        }
+
+        function deleteEmployee(id) {
+            if (!confirm('Delete this employee?')) return;
+            employees = employees.filter(e => e.id !== id);
+            saveEmployees();
+            renderEmployees();
+            updateDashboard();
+        }
+
+        // Attendance Functions
+        function renderAttendance() {
+            filterAttendance();
+            populateEmployeeDropdowns();
+        }
+
+        function filterAttendance() {
+            const dateFilter = document.getElementById('attendanceDate').value;
+            const statusFilter = document.getElementById('attendanceStatus').value;
+            
+            let filtered = attendance;
+            if (dateFilter) filtered = filtered.filter(a => a.date === dateFilter);
+            if (statusFilter) filtered = filtered.filter(a => a.status === statusFilter);
+
+            const tbody = document.getElementById('attendanceTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><h3>No attendance records</h3></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(att => `
+                <tr>
+                    <td><strong>${att.employeeName}</strong></td>
+                    <td>${new Date(att.date).toLocaleDateString()}</td>
+                    <td>${att.checkIn}</td>
+                    <td>${att.checkOut}</td>
+                    <td><span class="status-badge ${att.status}">${att.status.toUpperCase()}</span></td>
+                    <td>${att.hours}h</td>
+                </tr>
+            `).join('');
+        }
+
+        function openAttendanceModal() {
+            document.getElementById('attendanceForm').reset();
+            document.getElementById('attDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('attendanceModal').classList.add('active');
+        }
+
+        function closeAttendanceModal() {
+            document.getElementById('attendanceModal').classList.remove('active');
+        }
+
+        function handleAttendanceSubmit(e) {
+            e.preventDefault();
+            
+            const empId = parseInt(document.getElementById('attEmployee').value);
+            const emp = employees.find(e => e.id === empId);
+            const checkIn = document.getElementById('attCheckIn').value;
+            const checkOut = document.getElementById('attCheckOut').value;
+            
+            const hours = calculateHours(checkIn, checkOut);
+            
+            const att = {
+                id: nextAttId++,
+                employeeId: empId,
+                employeeName: emp.name,
+                date: document.getElementById('attDate').value,
+                checkIn: checkIn,
+                checkOut: checkOut,
+                status: document.getElementById('attStatus').value,
+                hours: hours
+            };
+
+            attendance.push(att);
+            saveAttendance();
+            closeAttendanceModal();
+            renderAttendance();
+            updateDashboard();
+        }
+
+        function calculateHours(checkIn, checkOut) {
+            const [h1, m1] = checkIn.split(':').map(Number);
+            const [h2, m2] = checkOut.split(':').map(Number);
+            return Math.round(((h2 * 60 + m2) - (h1 * 60 + m1)) / 60);
+        }
+
+        // Leave Functions
+        function renderLeaves() {
+            filterLeaves();
+            populateEmployeeDropdowns();
+        }
+
+        function filterLeaves() {
+            const statusFilter = document.getElementById('leaveStatusFilter').value;
+            const filtered = statusFilter ? leaves.filter(l => l.status === statusFilter) : leaves;
+
+            const tbody = document.getElementById('leaveTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><h3>No leave requests</h3></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(leave => `
+                <tr>
+                    <td><strong>${leave.employeeName}</strong></td>
+                    <td>${leave.type}</td>
+                    <td>${new Date(leave.fromDate).toLocaleDateString()}</td>
+                    <td>${new Date(leave.toDate).toLocaleDateString()}</td>
+                    <td>${leave.days}</td>
+                    <td>${leave.reason}</td>
+                    <td><span class="status-badge ${leave.status}">${leave.status.toUpperCase()}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            ${leave.status === 'pending' ? `
+                                <button class="btn-action btn-approve" onclick="approveLeave(${leave.id})">Approve</button>
+                                <button class="btn-action btn-reject" onclick="rejectLeave(${leave.id})">Reject</button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openLeaveModal() {
+            document.getElementById('leaveForm').reset();
+            document.getElementById('leaveModal').classList.add('active');
+        }
+
+        function closeLeaveModal() {
+            document.getElementById('leaveModal').classList.remove('active');
+        }
+
+        function handleLeaveSubmit(e) {
+            e.preventDefault();
+            
+            const empId = parseInt(document.getElementById('leaveEmployee').value);
+            const emp = employees.find(e => e.id === empId);
+            const fromDate = new Date(document.getElementById('leaveFrom').value);
+            const toDate = new Date(document.getElementById('leaveTo').value);
+            const days = Math.ceil((toDate - fromDate) / (1000 * 60 * 60 * 24)) + 1;
+            
+            const leave = {
+                id: nextLeaveId++,
+                employeeId: empId,
+                employeeName: emp.name,
+                type: document.getElementById('leaveType').value,
+                fromDate: document.getElementById('leaveFrom').value,
+                toDate: document.getElementById('leaveTo').value,
+                days: days,
+                reason: document.getElementById('leaveReason').value,
+                status: 'pending'
+            };
+
+            leaves.push(leave);
+            saveLeaves();
+            closeLeaveModal();
+            renderLeaves();
+            updateDashboard();
+        }
+
+        function approveLeave(id) {
+            const leave = leaves.find(l => l.id === id);
+            if (leave) {
+                leave.status = 'approved';
+                saveLeaves();
+                renderLeaves();
+                updateDashboard();
+            }
+        }
+
+        function rejectLeave(id) {
+            const leave = leaves.find(l => l.id === id);
+            if (leave) {
+                leave.status = 'rejected';
+                saveLeaves();
+                renderLeaves();
+                updateDashboard();
+            }
+        }
+
+        // Project Functions
+        function renderProjects() {
+            populateEmployeeDropdowns();
+            const tbody = document.getElementById('projectTableBody');
+            
+            if (projects.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><h3>No projects</h3></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = projects.map(proj => `
+                <tr>
+                    <td><strong>${proj.name}</strong></td>
+                    <td>${proj.leadName}</td>
+                    <td>${proj.teamSize}</td>
+                    <td>${new Date(proj.startDate).toLocaleDateString()}</td>
+                    <td>${new Date(proj.deadline).toLocaleDateString()}</td>
+                    <td>${proj.progress}%</td>
+                    <td><span class="dept-badge">${proj.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editProject(${proj.id})">Edit</button>
+                            <button class="btn-action btn-delete" onclick="deleteProject(${proj.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openProjectModal() {
+            editingProjId = null;
+            document.getElementById('projModalTitle').textContent = 'Add Project';
+            document.getElementById('projectForm').reset();
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            editingProjId = null;
+        }
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            
+            const leadId = parseInt(document.getElementById('projLead').value);
+            const lead = employees.find(e => e.id === leadId);
+            
+            const project = {
+                name: document.getElementById('projName').value,
+                leadId: leadId,
+                leadName: lead.name,
+                teamSize: parseInt(document.getElementById('projTeamSize').value),
+                startDate: document.getElementById('projStartDate').value,
+                deadline: document.getElementById('projDeadline').value,
+                progress: parseInt(document.getElementById('projProgress').value),
+                status: document.getElementById('projStatus').value
+            };
+
+            if (editingProjId) {
+                const index = projects.findIndex(p => p.id === editingProjId);
+                projects[index] = { ...projects[index], ...project };
+            } else {
+                project.id = nextProjId++;
+                projects.push(project);
+            }
+            
+            saveProjects();
+            closeProjectModal();
+            renderProjects();
+            updateDashboard();
+        }
+
+        function editProject(id) {
+            const proj = projects.find(p => p.id === id);
+            if (!proj) return;
+            
+            editingProjId = id;
+            document.getElementById('projModalTitle').textContent = 'Edit Project';
+            document.getElementById('projName').value = proj.name;
+            document.getElementById('projLead').value = proj.leadId;
+            document.getElementById('projTeamSize').value = proj.teamSize;
+            document.getElementById('projStartDate').value = proj.startDate;
+            document.getElementById('projDeadline').value = proj.deadline;
+            document.getElementById('projProgress').value = proj.progress;
+            document.getElementById('projStatus').value = proj.status;
+            
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function deleteProject(id) {
+            if (!confirm('Delete this project?')) return;
+            projects = projects.filter(p => p.id !== id);
+            saveProjects();
+            renderProjects();
+            updateDashboard();
+        }
+
+        function populateEmployeeDropdowns() {
+            const options = employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+            document.getElementById('attEmployee').innerHTML = '<option value="">Select Employee</option>' + options;
+            document.getElementById('leaveEmployee').innerHTML = '<option value="">Select Employee</option>' + options;
+            document.getElementById('projLead').innerHTML = '<option value="">Select Team Lead</option>' + options;
+        }
+
+        function updateDepartments() {
+            const deptCounts = { IT: 0, HR: 0, Finance: 0, Marketing: 0 };
+            employees.forEach(e => {
+                if (deptCounts.hasOwnProperty(e.department)) {
+                    deptCounts[e.department]++;
+                }
+            });
+            
+            document.getElementById('deptIT').textContent = deptCounts.IT;
+            document.getElementById('deptHR').textContent = deptCounts.HR;
+            document.getElementById('deptFinance').textContent = deptCounts.Finance;
+            document.getElementById('deptMarketing').textContent = deptCounts.Marketing;
+        }
+
+        function updateReports() {
+            const deptStats = {};
+            employees.forEach(emp => {
+                if (!deptStats[emp.department]) {
+                    deptStats[emp.department] = { count: 0, total: 0, attendance: 0 };
+                }
+                deptStats[emp.department].count++;
+                deptStats[emp.department].total += emp.salary;
+                
+                const empAtt = attendance.filter(a => a.employeeId === emp.id && a.status === 'present').length;
+                deptStats[emp.department].attendance += empAtt;
+            });
+
+            const tbody = document.getElementById('reportTableBody');
+            if (Object.keys(deptStats).length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><h3>No data</h3></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = Object.entries(deptStats).map(([dept, stats]) => {
+                const avgSalary = Math.round(stats.total / stats.count);
+                const attRate = stats.count > 0 ? Math.round((stats.attendance / stats.count) * 100) : 0;
+                return `
+                    <tr>
+                        <td><strong>${dept}</strong></td>
+                        <td>${stats.count}</td>
+                        <td>₹${stats.total.toLocaleString('en-IN')}</td>
+                        <td>₹${avgSalary.toLocaleString('en-IN')}</td>
+                        <td>${attRate}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Salary Slip Download Function
+        function downloadSalarySlip(empId) {
+            const emp = employees.find(e => e.id === empId);
+            if (!emp) return;
+
+            const currentDate = new Date();
+            const month = currentDate.toLocaleString('default', { month: 'long' });
+            const year = currentDate.getFullYear();
+            
+            // Calculate salary components
+            const basicSalary = Math.round(emp.salary * 0.50);
+            const hra = Math.round(emp.salary * 0.20);
+            const da = Math.round(emp.salary * 0.15);
+            const allowances = Math.round(emp.salary * 0.15);
+            const grossSalary = emp.salary;
+            
+            const pf = Math.round(emp.salary * 0.12);
+            const tax = Math.round(emp.salary * 0.10);
+            const insurance = 2000;
+            const totalDeductions = pf + tax + insurance;
+            
+            const netSalary = grossSalary - totalDeductions;
+
+            // Get attendance for current month
+            const monthAtt = attendance.filter(a => {
+                const attDate = new Date(a.date);
+                return a.employeeId === empId && 
+                       attDate.getMonth() === currentDate.getMonth() &&
+                       attDate.getFullYear() === currentDate.getFullYear() &&
+                       a.status === 'present';
+            }).length;
+
+            // Create HTML for salary slip
+            const slipHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Slip - ${emp.name}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .salary-slip {
+            background: white;
+            padding: 40px;
+            border: 2px solid #333;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .company-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .slip-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            flex: 1;
+        }
+        .info-row {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        .total-row {
+            font-weight: bold;
+            background: #f0f0f0;
+        }
+        .net-salary {
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #333;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .signature {
+            margin-top: 50px;
+            text-align: right;
+        }
+        @media print {
+            body {
+                background: white;
+                margin: 0;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="salary-slip">
+        <div class="header">
+            <div class="company-name">TechCorp</div>
+            <div>Advanced Employee Management System</div>
+            <div class="slip-title">SALARY SLIP</div>
+            <div style="margin-top: 10px; font-size: 16px;">${month} ${year}</div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-box">
+                <div class="info-row"><span class="label">Employee ID:</span> ${emp.id}</div>
+                <div class="info-row"><span class="label">Employee Name:</span> ${emp.name}</div>
+                <div class="info-row"><span class="label">Email:</span> ${emp.email}</div>
+                <div class="info-row"><span class="label">Department:</span> ${emp.department}</div>
+            </div>
+            <div class="info-box">
+                <div class="info-row"><span class="label">Designation:</span> ${emp.position}</div>
+                <div class="info-row"><span class="label">Date of Joining:</span> ${new Date(emp.joinDate).toLocaleDateString('en-IN')}</div>
+                <div class="info-row"><span class="label">Working Days:</span> ${monthAtt} days</div>
+                <div class="info-row"><span class="label">Payment Date:</span> ${currentDate.toLocaleDateString('en-IN')}</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>EARNINGS</th>
+                    <th style="text-align: right;">AMOUNT (₹)</th>
+                    <th>DEDUCTIONS</th>
+                    <th style="text-align: right;">AMOUNT (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Basic Salary</td>
+                    <td style="text-align: right;">₹${basicSalary.toLocaleString('en-IN')}</td>
+                    <td>Provident Fund (PF)</td>
+                    <td style="text-align: right;">₹${pf.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr>
+                    <td>House Rent Allowance (HRA)</td>
+                    <td style="text-align: right;">₹${hra.toLocaleString('en-IN')}</td>
+                    <td>Income Tax (TDS)</td>
+                    <td style="text-align: right;">₹${tax.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr>
+                    <td>Dearness Allowance (DA)</td>
+                    <td style="text-align: right;">₹${da.toLocaleString('en-IN')}</td>
+                    <td>Health Insurance</td>
+                    <td style="text-align: right;">₹${insurance.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr>
+                    <td>Other Allowances</td>
+                    <td style="text-align: right;">₹${allowances.toLocaleString('en-IN')}</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>GROSS SALARY</td>
+                    <td style="text-align: right;">₹${grossSalary.toLocaleString('en-IN')}</td>
+                    <td>TOTAL DEDUCTIONS</td>
+                    <td style="text-align: right;">₹${totalDeductions.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr class="net-salary">
+                    <td colspan="3" style="text-align: right; font-size: 16px;">NET SALARY PAYABLE</td>
+                    <td style="text-align: right; font-size: 16px;">₹${netSalary.toLocaleString('en-IN')}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-left: 4px solid #667eea;">
+            <strong>Amount in Words:</strong> ${numberToWords(netSalary)} Rupees Only
+        </div>
+
+        <div class="signature">
+            <div style="margin-top: 60px; border-top: 2px solid #333; display: inline-block; padding-top: 10px;">
+                Authorized Signatory
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>This is a computer-generated salary slip and does not require a signature.</p>
+            <p>© ${year} TechCorp. All rights reserved.</p>
+        </div>
+    </div>
+
+    <div class="no-print" style="text-align: center; margin-top: 20px;">
+        <button onclick="window.print()" style="padding: 12px 30px; background: #667eea; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-right: 10px;">Print Salary Slip</button>
+        <button onclick="window.close()" style="padding: 12px 30px; background: #6b7280; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">Close</button>
+    </div>
+</body>
+</html>
+            `;
+
+            // Open in new window
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(slipHTML);
+            printWindow.document.close();
+        }
+
+        // Convert number to words (Indian system)
+        function numberToWords(num) {
+            const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+            const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+            const teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+
+            if (num === 0) return 'Zero';
+
+            function convertLessThanThousand(n) {
+                if (n === 0) return '';
+                if (n < 10) return ones[n];
+                if (n < 20) return teens[n - 10];
+                if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 !== 0 ? ' ' + ones[n % 10] : '');
+                return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 !== 0 ? ' ' + convertLessThanThousand(n % 100) : '');
+            }
+
+            if (num < 1000) return convertLessThanThousand(num);
+
+            const crore = Math.floor(num / 10000000);
+            const lakh = Math.floor((num % 10000000) / 100000);
+            const thousand = Math.floor((num % 100000) / 1000);
+            const remainder = num % 1000;
+
+            let result = '';
+            if (crore > 0) result += convertLessThanThousand(crore) + ' Crore ';
+            if (lakh > 0) result += convertLessThanThousand(lakh) + ' Lakh ';
+            if (thousand > 0) result += convertLessThanThousand(thousand) + ' Thousand ';
+            if (remainder > 0) result += convertLessThanThousand(remainder);
+
+            return result.trim();
+        }
+    </script>
+</body>
+</html>
